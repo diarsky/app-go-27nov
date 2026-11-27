@@ -1,8 +1,9 @@
 # Aplikasi Go Desktop Sederhana
 
 Aplikasi ini menjalankan web server lokal di `http://localhost:8080` dan
-membuka halaman **Hello, World!** di browser default. Tidak memerlukan
-dependensi eksternal.
+membuka dashboard **Hello, World!** di browser default. Dashboard memiliki
+navbar, area konten utama, dan sidebar yang dapat dibuka/tutup. Scroll sidebar
+terpisah dari scroll konten utama. Tidak memerlukan dependensi eksternal.
 
 ## Jalankan
 
