@@ -1,0 +1,6 @@
+name = "app-go-27nov-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-11-27"
+
+[observability]
+enabled = true

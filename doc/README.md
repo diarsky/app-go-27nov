@@ -8,6 +8,7 @@ Dokumentasi ini menjadi titik awal untuk mengembangkan atau mem-fork aplikasi.
 - `../main_test.go`: pengujian route dan aset.
 - `../web/templates/`: template HTML server-rendered.
 - `../web/static/`: CSS dan JavaScript.
+- `../worker/`: proyek Cloudflare Worker gateway dan petunjuk deploy.
 - `log/`: catatan perubahan pengembangan.
 
 ## Menambah Halaman
@@ -26,3 +27,11 @@ folder aset ke samping executable.
 
 Untuk fork, perbarui nama aplikasi, route, dan konten UI sesuai kebutuhan.
 Perubahan penting dan keputusan pengembangan dapat dicatat di `log/`.
+
+## Cloudflare Worker
+
+Worker menerima request API keluar dari aplikasi Go sebagai satu gateway.
+Worker tidak dapat membuka koneksi masuk ke server `localhost`; gunakan
+Cloudflare Tunnel jika suatu saat memang perlu mengekspos server lokal.
+Ikuti [`../worker/README.md`](../worker/README.md) untuk mengatur secret dan
+deploy.

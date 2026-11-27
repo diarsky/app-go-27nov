@@ -30,6 +30,14 @@ type page struct {
 	Description string
 }
 
+type pageData struct {
+	page
+	WorkerURL        string
+	WorkerConfigured bool
+	Notice           string
+	Error            string
+}
+
 var pages = []page{
 	{
 		Path:        "/",
@@ -83,6 +91,10 @@ func newHandler() (http.Handler, error) {
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticFiles))))
 	for _, currentPage := range pages {
 		currentPage := currentPage
+		if currentPage.Key == "settings" {
+			mux.HandleFunc(currentPage.Path, settingsHandler(templates))
+			continue
+		}
 		mux.HandleFunc(currentPage.Path, func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path != currentPage.Path {
 				http.NotFound(w, r)
@@ -94,19 +106,23 @@ func newHandler() (http.Handler, error) {
 				return
 			}
 
-			var body bytes.Buffer
-			if err := templates.ExecuteTemplate(&body, "layout", currentPage); err != nil {
-				log.Printf("Gagal merender halaman %q: %v", currentPage.Path, err)
-				http.Error(w, "Gagal menampilkan halaman", http.StatusInternalServerError)
-				return
-			}
-
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_, _ = body.WriteTo(w)
+			renderPage(w, templates, pageData{page: currentPage})
 		})
 	}
 
 	return mux, nil
+}
+
+func renderPage(w http.ResponseWriter, templates *template.Template, data pageData) {
+	var body bytes.Buffer
+	if err := templates.ExecuteTemplate(&body, "layout", data); err != nil {
+		log.Printf("Gagal merender halaman %q: %v", data.Path, err)
+		http.Error(w, "Gagal menampilkan halaman", http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, _ = body.WriteTo(w)
 }
 
 func main() {

@@ -1,5 +1,22 @@
-{{define "page-content"}}<section class="welcome-card">
+{{define "page-content"}}{{if eq .Key "settings"}}<section class="welcome-card">
+  <p class="eyebrow">Integrasi</p>
+  <h1>Hubungkan ke Worker</h1>
+  <p>Masukkan URL Cloudflare Worker dan kode auth yang sama dengan secret <code>APP_AUTH_TOKEN</code> yang diatur saat deploy.</p>
+  {{if .Notice}}<p class="form-message success" role="status">{{.Notice}}</p>{{end}}
+  {{if .Error}}<p class="form-message error" role="alert">{{.Error}}</p>{{end}}
+  <form class="worker-form" action="/settings" method="post">
+    <label for="worker-url">URL Cloudflare Worker</label>
+    <input id="worker-url" name="worker_url" type="url" required placeholder="https://nama-worker.workers.dev" value="{{.WorkerURL}}" autocomplete="url">
+    <label for="worker-token">Kode auth (32 karakter heksadesimal)</label>
+    <input id="worker-token" name="worker_token" type="password" minlength="32" maxlength="32" pattern="[a-fA-F0-9]{32}" {{if not .WorkerConfigured}}required{{end}} autocomplete="new-password" placeholder="{{if .WorkerConfigured}}Tersimpan — kosongkan untuk mempertahankan{{else}}Tempel kode auth di sini{{end}}">
+    <p class="form-help">Di Windows, konfigurasi disimpan terenkripsi dengan DPAPI untuk akun Windows saat ini. Token tidak ditampilkan kembali.</p>
+    <div class="form-actions">
+      <button class="primary-button" type="submit" name="action" value="save">Simpan</button>
+      <button class="secondary-button" type="submit" name="action" value="test">Simpan &amp; uji koneksi</button>
+    </div>
+  </form>
+</section>{{else}}<section class="welcome-card">
   <p class="eyebrow">{{.Title}}</p>
   <h1>{{.Heading}}</h1>
   <p>{{.Description}}</p>
-</section>{{end}}
+</section>{{end}}{{end}}
