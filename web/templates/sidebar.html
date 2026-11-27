@@ -1,0 +1,15 @@
+{{define "sidebar"}}<aside class="sidebar" id="sidebar">
+  <div class="sidebar-inner">
+    <div class="brand"><span class="brand-mark">A</span><span>Aplikasi Saya</span></div>
+    <nav class="nav-scroll" aria-label="Navigasi utama">
+      <p class="nav-label">Menu</p>
+      <a class="nav-link{{if eq .Key "dashboard"}} active{{end}}" href="/"{{if eq .Key "dashboard"}} aria-current="page"{{end}}><span class="nav-icon">⌂</span>Dashboard</a>
+      <a class="nav-link{{if eq .Key "projects"}} active{{end}}" href="/projects"{{if eq .Key "projects"}} aria-current="page"{{end}}><span class="nav-icon">▦</span>Proyek</a>
+      <a class="nav-link{{if eq .Key "activity"}} active{{end}}" href="/activity"{{if eq .Key "activity"}} aria-current="page"{{end}}><span class="nav-icon">◷</span>Aktivitas</a>
+      <a class="nav-link{{if eq .Key "settings"}} active{{end}}" href="/settings"{{if eq .Key "settings"}} aria-current="page"{{end}}><span class="nav-icon">⚙</span>Pengaturan</a>
+      <p class="nav-label">Lainnya</p>
+      <a class="nav-link{{if eq .Key "help"}} active{{end}}" href="/help"{{if eq .Key "help"}} aria-current="page"{{end}}><span class="nav-icon">?</span>Bantuan</a>
+    </nav>
+    <div class="sidebar-footer">Aplikasi lokal · v1.0</div>
+  </div>
+</aside>{{end}}
